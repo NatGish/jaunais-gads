@@ -1,11 +1,10 @@
-# Jaunā gada skrējiens
+# Spēles
 
-Jaunā gada spēle latviešu valodas stundai.
+Sākumlapa: https://natgish.github.io/speles/
 
-## Ziemassvētku datorikas izaicinājums (eglīte)
-
-https://natgish.github.io/jaunais-gads/egle/ — spēle vienam skolēnam, progress saglabājas pārlūkā.
-
-## Algoritmu robots
-
-https://natgish.github.io/jaunais-gads/algoritmi/ — blokshēmu lasīšana: secība, cikli, zarošanās, mainīgie.
+| Spēle | Saite |
+|---|---|
+| Jaunā gada skrējiens | https://natgish.github.io/speles/skrejiens/ (skolotājai: `#skolotaja` saites beigās) |
+| Virtuve | https://natgish.github.io/speles/virtuve/ |
+| Algoritmu robots | https://natgish.github.io/speles/algoritmi/ |
+| Ziemassvētku datorikas izaicinājums | https://natgish.github.io/speles/egle/ |

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="lv" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtuve</title>
+<meta name="claude:search" content="Interactive shopping and cooking game for A1 Latvian learners. Players read a shopping list in Latvian, drag foods from a drawn grocery store into a basket and get a printed receipt with prices, then cook at home in a kitchen: products on wall shelves, a stove with pot and pan, a bowl on the counter, and the recipe in an open cookbook. They press Stir, Boil, Fry or Flip as the recipe says. Optional Russian hints. Also called a supermarket game, food vocabulary game or cooking game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@400;700;800&family=IBM+Plex+Mono:wght@400;700&family=Lora:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a cheerful end-of-term class game, bright but tidy
+   IDEA two places: a grocery store with a till receipt, then a home kitchen with a cookbook
+   PICTURE store departments as furniture; kitchen as a scene: wall shelves, stove with pot and pan, counter with bowl
+   COLOUR store: tiled teal wall; kitchen: warm butter-yellow tiles, dark stove, wooden shelves; tomato red accents
+   TYPE Rubik for signs, Nunito for text, IBM Plex Mono for the receipt, Lora for the cookbook
+   LAYOUT laptop: paper (list, receipt or book) left 32%, scene right, message bar stuck to the bottom; phone: paper, scene, bar */
+:root{color-scheme:light;--bg:light-dark(#2a7f8f,#123a42);--wall:light-dark(#2f8e9f,#164650);--ink:light-dark(#22201c,#f4efe6);--card:light-dark(#fffaf0,#2a2622);--line:light-dark(#e6dcc8,#4a433b);--red:#e8432e;--wood:light-dark(#c98a4b,#8a5a2e);--woodd:light-dark(#a86d35,#6b4422);--good:#2f9e55;--mut:light-dark(#6d655a,#bdb3a4);--fr:light-dark(#e4f4fa,#22414c);--frd:light-dark(#ffffff,#3b5b66);--gold:#f2b632;--tile:light-dark(#fbe7b0,#4a3f2a);--tiled:light-dark(#f1d68f,#3e3423)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:rgba(20,60,68,.92);color:#fff;text-align:center}
+.gate .in2{display:grid;gap:18px;justify-items:center;max-width:520px}
+.gate h2{font-size:clamp(44px,8vw,72px);font-weight:800}
+.gate p{margin:0;font-size:19px}
+.gate .btn{font-size:24px;padding:16px 40px;min-height:64px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);background-image:linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:48px 48px;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;min-height:100%}
+h1,h2,h3{font-family:Rubik,Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:18px max(3vw,16px) 8px;color:#fff}
+.top h1{font-size:clamp(34px,5vw,48px);font-weight:800}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.tab{font:700 16px Nunito,sans-serif;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:#fff;color:#1d5c67;border-color:#fff}
+.tab.ok::after{content:" ✓";color:var(--good)}
+.opts{display:flex;gap:14px;flex-wrap:wrap;color:#fff;font-size:15px}
+.opts label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px}
+.opts input{width:20px;height:20px;accent-color:var(--red)}
+main{display:grid;grid-template-columns:minmax(0,32fr) minmax(0,68fr);gap:20px;padding:8px max(3vw,16px) 28px;max-width:1440px;margin:0 auto}
+.left{align-self:start;display:grid;gap:14px}
+.ru{color:var(--mut);font-size:15px}
+.hr{display:none}
+.hint .hr{display:inline}
+.box{flex:none;width:26px;height:26px;border:2px solid var(--mut);border-radius:6px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px}
+.full .box{background:var(--good);border-color:var(--good)}
+.full .t{text-decoration:line-through;text-decoration-color:var(--good);text-decoration-thickness:2px}
+/* shopping list: a note pinned to the wall */
+.note{background:var(--card);border-radius:4px;padding:22px 24px;box-shadow:0 3px 0 rgba(0,0,0,.18);position:relative}
+.note::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--red);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.note h2{font-size:clamp(30px,3.4vw,40px);color:var(--red)}
+.note h3{font-size:22px;margin:16px 0 6px}
+.ing{list-style:none;margin:0;padding:0}
+.ing li{display:flex;align-items:center;gap:10px;min-height:38px;font-size:19px;border-bottom:1px solid var(--line)}
+.ing .c{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap;font-size:15px}
+/* receipt */
+.rcpt{justify-self:center;width:min(100%,330px);background:#fff;color:#1d1d1d;font:400 15px/1.4 "IBM Plex Mono",ui-monospace,monospace;padding:18px 18px 0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));animation:print .9s ease-out;transform-origin:top}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.rcpt .cno{display:block;width:max-content;margin:0 auto 8px;background:#1f8a7a;color:#fff;font:800 15px Nunito,sans-serif;padding:3px 14px;border-radius:999px;animation:none}
+.rcpt .shop{text-align:center;font-weight:700;font-size:18px}
+.rcpt .addr{text-align:center;color:#555;font-size:13px}
+.rcpt hr{border:0;border-top:1.5px dashed #999;margin:12px 0}
+.rcpt .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:3px 0}
+.rcpt .nm2{font-size:19px}
+.rcpt .pr{font-size:14px;color:#444;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rcpt .q{grid-column:1/-1;font-size:13px;color:#666;margin-top:-4px}
+.rcpt .tot{display:flex;justify-content:space-between;font-weight:700;font-size:17px}
+.rcpt .thx{text-align:center;font-size:13px;color:#444}
+.rcpt .bar{display:block;width:100%;height:54px;margin:14px 0 0}
+.rcpt .edge{height:12px;margin:0 -18px;background:linear-gradient(-45deg,transparent 6px,#fff 0) 0 0/12px 12px repeat-x,linear-gradient(45deg,transparent 6px,#fff 0) 0 0/12px 12px repeat-x;transform:translateY(11px)}
+/* cookbook */
+.book{background:#8e2b1d;border-radius:6px 14px 14px 6px;padding:10px 12px 12px 16px;box-shadow:0 6px 0 #5f1d13,0 10px 18px rgba(0,0,0,.25);position:relative}
+.book .pg{background:light-dark(#fdf6e3,#2f2a22);border-radius:2px 8px 8px 2px;padding:22px 22px 18px 30px;box-shadow:inset 14px 0 14px -10px rgba(0,0,0,.25),3px 3px 0 light-dark(#efe4c6,#26221b),6px 6px 0 light-dark(#e3d6b2,#201c16);color:var(--ink)}
+.book .rib{position:absolute;top:-6px;right:44px;width:16px;height:64px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);z-index:2}
+.book .kick{font:italic 400 16px Lora,Georgia,serif;color:var(--mut)}
+.book h2{font:700 clamp(28px,3vw,38px)/1.1 Lora,Georgia,serif;color:#8e2b1d;margin:2px 0 4px}
+.book .orn{height:2px;background:linear-gradient(90deg,#8e2b1d,transparent);margin:10px 0 12px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:flex;align-items:flex-start;gap:10px;padding:6px 8px;font-size:18px;border-radius:8px;margin-bottom:2px}
+.steps li .box{margin-top:2px}
+.steps li.now{background:color-mix(in srgb,var(--gold) 34%,transparent);font-weight:800;font-size:20px}
+.steps li.now .box{border-color:var(--red);background:var(--red)}
+.steps li.later{color:var(--mut)}
+.right{display:grid;gap:14px;align-content:start}
+/* store */
+.store{display:flex;flex-wrap:wrap;gap:14px}
+.dep{display:flex;flex-direction:column;border-radius:10px;padding:10px;background:var(--wall)}
+.sign{align-self:flex-start;background:#fff;color:#1d5c67;font:800 17px Rubik,Nunito,sans-serif;padding:5px 12px;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.2);margin-bottom:8px}
+.sign .hr{font:400 14px Nunito,sans-serif;color:#6d655a;margin-left:6px}
+.goods{display:flex;flex-wrap:wrap;justify-content:center;flex:1;align-content:end}
+.fridge{background:var(--frd);border:3px solid var(--frd);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 3px 0 rgba(0,0,0,.2)}
+.fridge .sign{background:#3a7bd5;color:#fff}
+.fridge .sign .hr{color:rgba(255,255,255,.85)}
+.fridge .goods{background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%),var(--fr);border-radius:6px;padding:4px}
+.fridge .item{border-bottom:5px solid light-dark(#bcd9e4,#3b5b66);color:var(--ink)}
+.basket .goods{background:repeating-linear-gradient(45deg,var(--wood) 0 7px,var(--woodd) 7px 9px),var(--wood);border-radius:8px 8px 28px 28px;padding:6px 6px 10px;box-shadow:inset 0 6px 0 rgba(0,0,0,.15)}
+.basket .item{text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.shelf .item{border-bottom:12px solid var(--wood);box-shadow:inset 0 -3px 0 var(--woodd)}
+.counter .goods{background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.1));border:2px solid rgba(255,255,255,.6);border-radius:8px 8px 4px 4px;border-bottom:12px solid #e9e4dc}
+.item{border:0;background:transparent;cursor:grab;padding:6px 2px 2px;display:grid;justify-items:center;align-content:end;width:92px;min-height:100px;color:#fff;font:700 14px Nunito,sans-serif;border-radius:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.item svg{width:68px;height:68px;transition:transform .15s;filter:drop-shadow(0 3px 0 rgba(0,0,0,.2));pointer-events:none}
+.item:hover svg,.item:focus-visible svg{transform:translateY(-5px) scale(1.06)}
+.item:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.item .nm{visibility:hidden;min-height:21px}
+.labels .item .nm{visibility:visible}
+.item.lift svg{opacity:.35}
+.no svg,button.no,.ves.no{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ghost{position:fixed;left:0;top:0;width:84px;height:84px;pointer-events:none;z-index:9;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35))}
+.store,.cart,.home{user-select:none;-webkit-user-select:none}
+/* kitchen location */
+.home{border-radius:12px;overflow:hidden;background:repeating-linear-gradient(90deg,var(--tile) 0 46px,var(--tiled) 46px 48px),var(--tile);background-image:repeating-linear-gradient(90deg,transparent 0 46px,var(--tiled) 46px 48px),repeating-linear-gradient(transparent 0 46px,var(--tiled) 46px 48px);background-color:var(--tile);box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.place{display:flex;align-items:center;gap:10px;padding:12px 16px 0}
+.place .sign{margin:0;background:#8e2b1d;color:#fff}
+.place .sign .hr{color:rgba(255,255,255,.85)}
+.kshelf{display:flex;flex-wrap:wrap;justify-content:center;margin:4px 8% 0;min-height:112px;border-bottom:14px solid var(--wood);box-shadow:0 10px 8px -6px rgba(0,0,0,.25),inset 0 -3px 0 var(--woodd)}
+.kshelf .item{color:var(--ink);width:86px}
+.kshelf .empty{align-self:center;color:var(--mut);font-size:15px}
+.range{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);align-items:end;margin-top:14px}
+.ctr{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
+.ctr .top2{height:16px;background:var(--wood);box-shadow:inset 0 -4px 0 var(--woodd)}
+.ctr .cab{height:118px;background:light-dark(#f7f3ea,#34302b);border-top:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px}
+.ctr .cab i{border:2px solid light-dark(#e0d8c6,#4a443c);border-radius:4px;position:relative}
+.ctr .cab i::after{content:"";position:absolute;top:12px;right:8px;width:4px;height:22px;border-radius:2px;background:light-dark(#b8ab92,#6a6258)}
+.ctr .cab i:last-child::after{left:8px;right:auto}
+.ctr .on{display:flex;justify-content:center;align-items:flex-end;min-height:160px}
+.cooker{width:min(400px,100%);display:flex;flex-direction:column}
+.hob{display:flex;justify-content:center;gap:4px;align-items:flex-end;min-height:160px}
+.hobtop{height:18px;background:#2b2927;border-radius:4px 4px 0 0;box-shadow:inset 0 3px 0 #444}
+.oven{height:116px;background:light-dark(#e9e6e1,#3b3835);padding:10px 16px;display:grid;grid-template-rows:auto 1fr;gap:8px}
+.knobs{display:flex;justify-content:center;gap:18px}
+.knobs i{width:18px;height:18px;border-radius:50%;background:#333;box-shadow:inset 0 -3px 0 #111}
+.window{border-radius:8px;background:linear-gradient(160deg,#4a4642,#1d1b1a);border:4px solid light-dark(#cfcac2,#2b2927);position:relative}
+.window::after{content:"";position:absolute;left:12%;right:12%;top:-12px;height:6px;border-radius:3px;background:light-dark(#b9b3a9,#57524c)}
+.ves{position:relative;width:180px;height:170px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:26px;outline:3px dashed transparent;outline-offset:-3px;transition:outline-color .15s,background-color .15s}
+.ves.over{outline-color:var(--red);background:rgba(232,67,46,.14)}
+.ves .vs{width:164px;height:100px;display:block;position:relative;z-index:1}
+.ves .vn{position:absolute;bottom:2px;left:0;right:0;text-align:center;color:var(--ink);font:800 16px Rubik,Nunito,sans-serif}
+.ves .vn .hr{font:400 13px Nunito,sans-serif;margin-left:4px;color:var(--mut)}
+.in{position:absolute;left:28px;right:28px;bottom:88px;display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;z-index:3;min-height:30px}
+.bowl .in{bottom:96px}
+.pan .in{bottom:58px;left:14px;right:42px}
+.in svg{width:42px;height:42px;margin:0 -7px;flex:none}
+.in .mass{width:120px;height:32px;border-radius:50%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12);transition:background-color 1.5s}
+.pan .in .mass{width:96px;height:28px}
+.liq{position:absolute;left:22px;right:22px;bottom:100px;height:16px;border-radius:50%;background:#e9c46a;opacity:0;z-index:2;transition:opacity .6s}
+.pot.boil .liq{opacity:.9}
+.fried svg{filter:sepia(.7) saturate(1.6) brightness(.8)}
+.fried .mass{background:#e3a84b!important}
+.flipped .mass{background:#cf8a2e!important}
+.flame{position:absolute;bottom:18px;left:50%;width:110px;height:24px;margin-left:-55px;display:flex;justify-content:space-around;opacity:0;z-index:0}
+.pan .flame{margin-left:-80px}
+.flame i{width:15px;height:22px;border-radius:50% 50% 40% 40%;background:linear-gradient(#ffd34d,#ff6a2b);transform-origin:bottom;animation:fl .5s infinite alternate}
+.flame i:nth-child(2){animation-delay:.15s}.flame i:nth-child(3){animation-delay:.3s}
+@keyframes fl{to{transform:scaleY(.7)}}
+.boil .flame,.fry .flame{opacity:1}
+.bub{position:absolute;left:36px;right:36px;bottom:100px;height:60px;z-index:3;pointer-events:none;display:none}
+.boil .bub{display:block}
+.bub i{position:absolute;bottom:0;width:10px;height:10px;border-radius:50%;border:2px solid rgba(255,255,255,.95);animation:up 1.4s infinite}
+.bub i:nth-child(1){left:10%}.bub i:nth-child(2){left:40%;animation-delay:.5s}.bub i:nth-child(3){left:70%;animation-delay:.9s}.bub i:nth-child(4){left:85%;animation-delay:.3s}
+@keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-55px);opacity:0}}
+.spoon{position:absolute;left:50%;bottom:84px;width:16px;height:90px;margin-left:-8px;z-index:4;transform-origin:50% 100%;display:none;pointer-events:none}
+.stir .spoon{display:block;animation:stir .5s linear 3}
+.stir .in{animation:jig .5s 3}
+@keyframes stir{0%{transform:rotate(-25deg)}50%{transform:rotate(25deg)}100%{transform:rotate(-25deg)}}
+@keyframes jig{50%{transform:translateX(5px) rotate(2deg)}}
+.flip .in{animation:flip .9s ease-in-out}
+@keyframes flip{0%{transform:none}45%{transform:translateY(-80px) rotateX(180deg)}100%{transform:rotateX(360deg)}}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px 16px 16px;background:light-dark(#efe6d2,#2a2622)}
+.tool{display:flex;align-items:center;gap:10px;font:800 19px Nunito,sans-serif;padding:8px 12px;min-height:60px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.tool:hover{border-color:var(--red)}
+.tool svg{width:38px;height:38px;flex:none}
+.tool .hr{font:400 14px Nunito,sans-serif;color:var(--mut)}
+.hint .tool .hr{display:block}
+.tool:focus-visible,.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cart{position:sticky;bottom:10px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.3);outline:3px dashed transparent;outline-offset:-3px;transition:transform .15s,outline-color .15s}
+.cart.over{outline-color:var(--red);transform:scale(1.03)}
+.cart.bump .cs{animation:bump .35s}
+@keyframes bump{40%{transform:translateY(-8px) rotate(-4deg)}}
+.cs{flex:none;width:96px;height:74px}
+.msg{flex:1 1 200px;font-size:clamp(17px,2vw,22px);font-weight:700;line-height:1.3}
+.msg small{display:block;font-weight:400;font-size:15px;color:var(--mut)}
+.inc{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px;min-height:28px}
+.inc svg{width:28px;height:28px}
+.done{background:var(--card);border-radius:10px;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.done h3{font-size:clamp(28px,3.6vw,40px);color:var(--red);flex:1 1 300px}
+.stars{font-size:46px;letter-spacing:4px;color:var(--gold);line-height:1}
+.stars i{font-style:normal;color:var(--line)}
+.btn{font:800 18px Nunito,sans-serif;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 24px;min-height:48px;cursor:pointer;white-space:nowrap}
+.sample{color:rgba(255,255,255,.85);font-size:14px;text-align:center;padding:0 16px 20px}
+[hidden]{display:none!important}
+@media(max-width:1100px){.range{grid-template-columns:minmax(0,1fr) minmax(0,auto)}.ctr.r{display:none}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.tabs{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;order:3;padding-bottom:4px}.tab{flex:none}.opts{order:2}}
+@media(max-width:600px){.item{width:76px;min-height:90px}.item svg{width:56px;height:56px}.kshelf .item{width:72px}.cs{width:64px;height:50px}.store{gap:10px}.dep{padding:8px}.range{grid-template-columns:minmax(0,1fr)}.ctr.l .cab{display:none}.ctr.l .top2{display:none}.ctr .on{min-height:0}.ves{width:150px;height:150px}.ves .vs{width:136px;height:84px}.in{bottom:72px;left:18px;right:18px}.bowl .in{bottom:80px}.pan .in{bottom:46px;left:10px;right:34px}.in svg{width:34px;height:34px}.in .mass{width:96px}.pan .in .mass{width:76px}.liq,.bub{bottom:84px}.spoon{bottom:70px}.oven{height:70px}.window{display:none}.tools{grid-template-columns:1fr 1fr}.tool{font-size:17px;padding:8px 10px}.tool svg{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Virtuve</h1>
+  <nav class="tabs" id="tabs" aria-label="Receptes"></nav>
+</header>
+<main>
+  <section class="left" aria-live="polite">
+    <div class="note" id="note">
+      <h2 id="dish">Pankūkas</h2>
+      <div class="ru hr" id="dishRu"></div>
+      <h3>Iepirkumu saraksts</h3>
+      <ul class="ing" id="ing"></ul>
+    </div>
+    <div id="rcpt"></div>
+    <div class="book" id="book" hidden>
+      <div class="rib"></div>
+      <div class="pg">
+        <div class="kick">Recepšu grāmata</div>
+        <h2 id="bTitle"></h2>
+        <div class="ru hr" id="bRu"></div>
+        <div class="orn"></div>
+        <ul class="steps" id="steps"></ul>
+      </div>
+    </div>
+  </section>
+  <section class="right">
+    <div class="done" id="done" hidden>
+      <div class="stars" id="stars"></div>
+      <h3 id="doneT"></h3>
+      <div id="doneS" style="flex:1 1 100%"></div>
+      <button class="btn" id="next">Nākamā recepte</button>
+    </div>
+    <div class="store" id="store"></div>
+    <div class="home" id="home" hidden>
+      <div class="place"><div class="sign">Mājās virtuvē</div></div>
+      <div class="kshelf" id="tbl"></div>
+      <div class="range">
+        <div class="ctr l"><div class="on" id="ctrL"></div><div class="top2"></div><div class="cab"><i></i><i></i></div></div>
+        <div class="cooker"><div class="hob" id="hob"></div><div class="hobtop"></div><div class="oven"><div class="knobs"><i></i><i></i><i></i><i></i></div><div class="window"></div></div></div>
+        <div class="ctr r"><div class="on"><svg viewBox="0 0 120 90" width="130" height="98" aria-hidden="true"><rect x="10" y="58" width="100" height="16" rx="4" fill="#c98a4b"/><rect x="10" y="70" width="100" height="4" fill="#a86d35"/><path d="M40 56l40-30 6 6-40 30z" fill="#cfd6dd"/><rect x="78" y="14" width="10" height="22" rx="3" fill="#3b3b3b" transform="rotate(-36 83 25)"/></svg></div><div class="top2"></div><div class="cab"><i></i><i></i></div></div>
+      </div>
+      <div class="tools" id="tools"></div>
+    </div>
+    <div class="cart" id="cart" data-drop="cart">
+      <svg class="cs" viewBox="0 0 96 74" aria-hidden="true"><path d="M24 26q0-22 24-22t24 22" stroke="#9c2a1a" stroke-width="5" fill="none"/><path d="M8 24h80l-8 44a6 6 0 0 1-6 5H22a6 6 0 0 1-6-5z" fill="#e8432e"/><path d="M8 24h80v8H8z" fill="#c9351f"/><g fill="#b52d18"><rect x="22" y="38" width="8" height="24" rx="4"/><rect x="36" y="38" width="8" height="24" rx="4"/><rect x="50" y="38" width="8" height="24" rx="4"/><rect x="64" y="38" width="8" height="24" rx="4"/></g></svg>
+      <div class="msg"><span id="msg"></span><small id="msgRu"></small><div class="inc" id="inc"></div></div>
+      <button class="btn" id="goHome" hidden>Ejam mājās →</button>
+    </div>
+  </section>
+</main>
+<div class="gate" id="gate"><div class="in2"><h2 id="gT">Virtuve</h2><p id="gP">Nopērc produktus veikalā un pagatavo ēdienu pēc receptes.</p><button class="btn" id="gB">Sākt spēli</button></div></div>
+<p class="sample">8 receptes · veikals „Saulīte” un cenas ir izdomātas · produktus var vilkt vai vienkārši nospiest</p>
+<script>
+{
+const pk=(f,top,band,lab,ic)=>`<path d="M14 16h36v42H14z" fill="${f}"/><path d="M14 16l5-7h26l5 7z" fill="${top}"/><path d="M14 16h36v2H14z" fill="rgba(0,0,0,.1)"/>${ic}<rect x="14" y="34" width="36" height="13" fill="${band}"/><text x="32" y="44" font-size="${lab.length>6?6.6:8.6}" text-anchor="middle" fill="#fff" font-family="Nunito,sans-serif" font-weight="800">${lab}</text><path d="M46 16h4v42h-4z" fill="rgba(0,0,0,.08)"/>`;
+const grapes=()=>'<path d="M32 10v9" stroke="#6b3a17" stroke-width="3"/><path d="M34 13q9-7 15 0-9 5-15 0z" fill="#3c9a3c"/>'+[[24,24],[32,23],[40,24],[20,32],[28,32],[36,32],[44,32],[24,40],[32,40],[40,40],[28,48],[36,48],[32,55]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.6" fill="#7b3fa0"/><circle cx="${x-2}" cy="${y-2}" r="1.6" fill="#b07fd0"/>`).join('');
+const D={
+piens:['Tas ir piens.','','<path d="M18 22l7-12h14l7 12v36H18z" fill="#fff"/><path d="M18 22h28v36H18z" fill="#eef3ff"/><path d="M18 34h28v12H18z" fill="#3a7bd5"/><path d="M25 10h14l7 12H18z" fill="#d6e2f5"/><text x="32" y="44" font-size="9" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700">PIENS</text>'],
+tomats:['Tas ir tomāts.','','<circle cx="32" cy="38" r="20" fill="#e8432e"/><ellipse cx="25" cy="31" rx="5" ry="4" fill="#ff8a75"/><path d="M32 20l-8-4 6 6-9 1 10 2-2 6 5-5 5 5-2-6 10-2-9-1 6-6z" fill="#3c9a3c"/>'],
+gurkis:['Tas ir gurķis.','','<rect x="8" y="24" width="48" height="18" rx="9" fill="#3c9a3c" transform="rotate(-20 32 33)"/><rect x="12" y="27" width="36" height="4" rx="2" fill="#7bc96f" transform="rotate(-20 32 33)"/><circle cx="24" cy="38" r="1.3" fill="#1f5f22"/><circle cx="36" cy="32" r="1.3" fill="#1f5f22"/><circle cx="44" cy="30" r="1.3" fill="#1f5f22"/>'],
+sipols:['Tas ir sīpols.','','<path d="M32 12q4 8 14 18a16 16 0 1 1-28 0q10-10 14-18z" fill="#c8813f"/><path d="M32 16q-2 20 0 40M26 26q-6 14 0 28M38 26q6 14 0 28" stroke="#a5642a" stroke-width="1.5" fill="none"/><path d="M30 12l2-6 2 6" stroke="#6e8a3a" stroke-width="2" fill="none"/>'],
+burkans:['Tas ir burkāns.','','<path d="M22 22l18 4-14 34z" fill="#f28c28"/><path d="M27 30l7 2M25 38l5 1M24 46l3 1" stroke="#c96a12" stroke-width="2"/><path d="M30 24q-4-12-10-14M32 24q0-12 6-16M34 25q6-8 14-8" stroke="#3c9a3c" stroke-width="4" fill="none" stroke-linecap="round"/>'],
+maize:['Tā ir maize.','','<path d="M8 40q0-18 24-18t24 18v12H8z" fill="#8a4f24"/><path d="M8 40q0-18 24-18t24 18" fill="#a86330"/><path d="M20 30l4 6M30 27l3 7M40 29l3 6" stroke="#6b3a17" stroke-width="2.5" stroke-linecap="round"/>'],
+sviests:['Tas ir sviests.','','<path d="M10 34l14-10h30L40 34z" fill="#fff2a8"/><path d="M10 34h30v14H10z" fill="#f7dd5c"/><path d="M40 34l14-10v14l-14 10z" fill="#e8c63e"/><path d="M10 38h30v6H10z" fill="#3a7bd5"/>'],
+siers:['Tas ir siers.','','<path d="M8 46l44-24v24z" fill="#f6c443"/><path d="M8 46h44v8H8z" fill="#e0a92a"/><circle cx="38" cy="38" r="4" fill="#d9991c"/><circle cx="46" cy="30" r="2.5" fill="#d9991c"/><circle cx="26" cy="42" r="2.5" fill="#d9991c"/>'],
+abols:['Tas ir ābols.','','<path d="M32 22c-10-6-22 0-20 14 2 14 10 22 20 18 10 4 18-4 20-18 2-14-10-20-20-14z" fill="#d93a2b"/><ellipse cx="22" cy="32" rx="4" ry="6" fill="#ff7b6b"/><path d="M32 22q0-8 4-12" stroke="#6b3a17" stroke-width="3" fill="none"/><path d="M34 16q8-6 14-2-6 6-14 2z" fill="#3c9a3c"/>'],
+banans:['Tas ir banāns.','','<path d="M10 22q4 30 40 30 6-2 4-8-26 4-36-24z" fill="#f7d33b"/><path d="M14 26q10 22 36 24" stroke="#d9b21b" stroke-width="2" fill="none"/><path d="M8 20l6 4" stroke="#6b3a17" stroke-width="4" stroke-linecap="round"/>'],
+jogurts:['Tas ir jogurts.','','<path d="M16 22h32l-4 34H20z" fill="#f9e1ee"/><rect x="14" y="18" width="36" height="6" rx="2" fill="#c7c7d1"/><circle cx="32" cy="40" r="7" fill="#e85a9b"/><circle cx="30" cy="38" r="2" fill="#ff9bc8"/>'],
+zivs:['Tā ir zivs.','','<path d="M8 34q16-18 36 0-20 18-36 0z" fill="#7fa7c9"/><path d="M44 34l12-10v20z" fill="#5d87ad"/><circle cx="18" cy="31" r="2.4" fill="#1d2a36"/><path d="M26 26q4 8 0 16" stroke="#5d87ad" stroke-width="2" fill="none"/>'],
+desa:['Tā ir desa.','','<rect x="6" y="26" width="52" height="16" rx="8" fill="#b5413b" transform="rotate(-10 32 34)"/><circle cx="16" cy="36" r="2" fill="#f1c0b6"/><circle cx="30" cy="32" r="2" fill="#f1c0b6"/><circle cx="44" cy="30" r="2" fill="#f1c0b6"/><path d="M4 42l4-4M56 26l4-4" stroke="#6b3a17" stroke-width="2"/>'],
+olas:['Tās ir olas.','','<ellipse cx="24" cy="38" rx="13" ry="17" fill="#fbf3e4"/><ellipse cx="42" cy="40" rx="13" ry="17" fill="#f1e2c6"/><ellipse cx="20" cy="31" rx="4" ry="6" fill="#fff"/><ellipse cx="38" cy="33" rx="4" ry="6" fill="#fbf3e4"/>'],
+kartupeli:['Tie ir kartupeļi.','','<ellipse cx="21" cy="43" rx="15" ry="11" fill="#c9a26b"/><ellipse cx="43" cy="45" rx="15" ry="11" fill="#b99058"/><ellipse cx="32" cy="28" rx="16" ry="11" fill="#d1ab72"/><ellipse cx="27" cy="24" rx="6" ry="2.6" fill="#e2c493"/><circle cx="36" cy="30" r="1.6" fill="#8b6a3d"/><circle cx="17" cy="45" r="1.6" fill="#8b6a3d"/><circle cx="47" cy="47" r="1.6" fill="#8b6a3d"/>'],
+kaposts:['Tas ir kāposts.','','<circle cx="32" cy="36" r="21" fill="#86c45f"/><path d="M32 15q-14 8-14 21t14 21M32 15q14 8 14 21t-14 21" stroke="#5a9e3c" stroke-width="2.5" fill="none"/><path d="M32 17v38" stroke="#b6e08f" stroke-width="2.5"/><path d="M12 38q-2-15 11-22" stroke="#4f8f33" stroke-width="4" fill="none" stroke-linecap="round"/>'],
+pupinas:['Tās ir pupiņas.','','<path d="M8 42q8-18 26-21t22 3q-6 14-24 18T8 42z" fill="#6fb04a"/><circle cx="20" cy="37" r="5" fill="#a6d878"/><circle cx="31" cy="33" r="5" fill="#a6d878"/><circle cx="42" cy="29" r="5" fill="#a6d878"/><path d="M55 24l5-5" stroke="#4f8f33" stroke-width="3" stroke-linecap="round"/>'],
+apelsins:['Tas ir apelsīns.','','<circle cx="32" cy="37" r="20" fill="#f7931e"/><circle cx="25" cy="30" r="5" fill="#ffb55c"/><circle cx="38" cy="44" r="1.2" fill="#d97a0f"/><circle cx="42" cy="36" r="1.2" fill="#d97a0f"/><circle cx="32" cy="18" r="2" fill="#7a5a1e"/><path d="M33 17q8-8 14-4-6 8-14 4z" fill="#3c9a3c"/>'],
+bumbieris:['Tas ir bumbieris.','','<path d="M32 14c-6 0-7 10-9 16-4 4-10 8-10 16 0 9 9 14 19 14s19-5 19-14c0-8-6-12-10-16-2-6-3-16-9-16z" fill="#b5cf3c"/><ellipse cx="24" cy="44" rx="4" ry="7" fill="#d7ea7a"/><path d="M32 14q0-6 3-9" stroke="#6b3a17" stroke-width="3" fill="none"/>'],
+vinogas:['Tās ir vīnogas.','',grapes()],
+vista:['Tā ir vista.','','<path d="M46 30q9-9 13-4t-6 11z" fill="#eec29d"/><circle cx="59" cy="26" r="3" fill="#fff"/><path d="M44 42q11-3 13 3t-10 6z" fill="#eec29d"/><circle cx="58" cy="47" r="3" fill="#fff"/><ellipse cx="30" cy="40" rx="22" ry="16" fill="#f4d3b5"/><ellipse cx="24" cy="33" rx="9" ry="5" fill="#fae6d3"/><path d="M12 48q18 8 36 0" stroke="#e2b48f" stroke-width="2" fill="none"/>'],
+gala:['Tā ir gaļa.','','<path d="M9 36q2-15 21-17t25 10q2 15-15 21T9 36z" fill="#c43b3b"/><path d="M9 36q2-15 21-17t25 10" stroke="#f3d6c7" stroke-width="4" fill="none"/><path d="M21 33q9-5 17 2M26 42q8 2 14-2" stroke="#e57373" stroke-width="2.4" fill="none"/>'],
+milti:['Tie ir milti.','',pk('#efe3c8','#d9c7a2','#3a7bd5','MILTI','<path d="M32 32V19M32 22l-4-3M32 22l4-3M32 26l-4-3M32 26l4-3" stroke="#c9952a" stroke-width="2" fill="none" stroke-linecap="round"/>')],
+cukurs:['Tas ir cukurs.','',pk('#ffffff','#dfe4ee','#e8432e','CUKURS','<rect x="24" y="24" width="7" height="7" fill="#fff" stroke="#9aa6b2"/><rect x="33" y="24" width="7" height="7" fill="#fff" stroke="#9aa6b2"/><rect x="28.5" y="17" width="7" height="7" fill="#fff" stroke="#9aa6b2"/>')],
+sals:['Tā ir sāls.','',pk('#eaf2f7','#9aa6b2','#2a7f8f','SĀLS','<path d="M26 26l3-4 3 4-3 4zM34 22l3-4 3 4-3 4zM34 30l2-3 2 3-2 3z" fill="#fff" stroke="#7d8a96"/>')],
+risi:['Tie ir rīsi.','',pk('#f6f1e3','#e0d6bd','#b8860b','RĪSI','<g fill="#fff" stroke="#c8bfa8" stroke-width=".8"><ellipse cx="25" cy="25" rx="3" ry="1.6"/><ellipse cx="32" cy="21" rx="3" ry="1.6" transform="rotate(30 32 21)"/><ellipse cx="38" cy="27" rx="3" ry="1.6" transform="rotate(-20 38 27)"/><ellipse cx="30" cy="29" rx="3" ry="1.6"/></g>')],
+makaroni:['Tie ir makaroni.','',pk('#f6c443','#d9a42a','#e8432e','MAKARONI','<g fill="#ffe08a" stroke="#c9952a"><rect x="22" y="22" width="9" height="5" rx="1" transform="rotate(-30 26 24)"/><rect x="31" y="20" width="9" height="5" rx="1" transform="rotate(20 35 22)"/><rect x="28" y="27" width="9" height="5" rx="1" transform="rotate(-10 32 29)"/></g>')]
+};
+const NAMES={piens:'piens',tomats:'tomāts',gurkis:'gurķis',sipols:'sīpols',burkans:'burkāns',maize:'maize',sviests:'sviests',siers:'siers',abols:'ābols',banans:'banāns',jogurts:'jogurts',zivs:'zivs',desa:'desa',olas:'olas',kartupeli:'kartupeļi',kaposts:'kāposts',pupinas:'pupiņas',apelsins:'apelsīns',bumbieris:'bumbieris',vinogas:'vīnogas',vista:'vista',gala:'gaļa',milti:'milti',cukurs:'cukurs',sals:'sāls',risi:'rīsi',makaroni:'makaroni'};
+const blob=c=>`<ellipse cx="32" cy="50" rx="27" ry="9" fill="${c}"/><ellipse cx="26" cy="48" rx="8" ry="2.5" fill="rgba(255,255,255,.6)"/>`;
+const heap=c=>`<path d="M6 56q26-36 52 0z" fill="${c}" stroke="#d8d2c4"/>`;
+const IN={piens:blob('#fbfbf8'),jogurts:blob('#fbe1ee'),milti:heap('#faf6ee'),cukurs:heap('#ffffff'),sals:'<g fill="#fff" stroke="#9aa6b2"><circle cx="24" cy="50" r="3"/><circle cx="34" cy="52" r="3"/><circle cx="42" cy="48" r="3"/><circle cx="30" cy="45" r="3"/></g>',risi:heap('#fbf8f0')+'<g fill="#e8e1cf"><ellipse cx="24" cy="50" rx="3" ry="1.5"/><ellipse cx="34" cy="46" rx="3" ry="1.5"/><ellipse cx="40" cy="52" rx="3" ry="1.5"/></g>',makaroni:'<g fill="#ffd970" stroke="#c9952a"><rect x="12" y="44" width="14" height="7" rx="2" transform="rotate(-25 19 47)"/><rect x="26" y="46" width="14" height="7" rx="2" transform="rotate(15 33 49)"/><rect x="38" y="42" width="14" height="7" rx="2" transform="rotate(-10 45 45)"/><rect x="22" y="36" width="14" height="7" rx="2" transform="rotate(30 29 39)"/></g>'};
+const DEP=[
+{n:'Piena produkti',ru:'',c:'fridge',w:5,it:['piens','jogurts','sviests','siers','olas']},
+{n:'Dārzeņi',ru:'',c:'basket',w:7,it:['kartupeli','kaposts','tomats','gurkis','burkans','sipols','pupinas']},
+{n:'Augļi',ru:'',c:'basket',w:5,it:['abols','banans','apelsins','bumbieris','vinogas']},
+{n:'Bakaleja',ru:'',c:'shelf',w:5,it:['milti','cukurs','sals','risi','makaroni']},
+{n:'Maize',ru:'',c:'shelf',w:1,it:['maize']},
+{n:'Gaļa un zivis',ru:'',c:'counter',w:4,it:['gala','vista','desa','zivs']}
+];
+const VES={
+bowl:['bļoda','','<svg class="vs" viewBox="0 0 180 110" aria-hidden="true"><ellipse cx="90" cy="104" rx="60" ry="6" fill="rgba(0,0,0,.25)"/><path d="M8 34h164q-4 66-82 68Q12 100 8 34z" fill="#4fa3d1"/><path d="M20 50q10 36 50 44" stroke="#8fd0ef" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="90" cy="34" rx="82" ry="14" fill="#3b86b0"/><ellipse cx="90" cy="34" rx="74" ry="9" fill="#d8eef8"/></svg>'],
+pot:['katls','','<svg class="vs" viewBox="0 0 180 110" aria-hidden="true"><rect x="0" y="22" width="22" height="9" rx="4" fill="#3b3b3b"/><rect x="158" y="22" width="22" height="9" rx="4" fill="#3b3b3b"/><path d="M16 18h148v70a14 14 0 0 1-14 14H30a14 14 0 0 1-14-14z" fill="#e8432e"/><path d="M28 34v50a8 8 0 0 0 8 8" stroke="#ff8a75" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="90" cy="18" rx="74" ry="9" fill="#9c2a1a"/></svg>'],
+pan:['panna','','<svg class="vs" viewBox="0 0 180 110" aria-hidden="true"><rect x="124" y="74" width="56" height="10" rx="5" fill="#3b3b3b"/><ellipse cx="68" cy="80" rx="64" ry="20" fill="#2a2a2a"/><ellipse cx="68" cy="76" rx="57" ry="15" fill="#4a4a4a"/><path d="M24 80q20 10 50 8" stroke="#666" stroke-width="3" fill="none"/></svg>']
+};
+const TOOLS=[['mix','Samaisi','','<svg viewBox="0 0 40 40"><ellipse cx="13" cy="12" rx="7" ry="9" fill="#c98a4b"/><path d="M17 18l16 18" stroke="#a86d35" stroke-width="4" stroke-linecap="round"/></svg>'],
+['boil','Vāri','','<svg viewBox="0 0 40 40"><path d="M6 14h28v16a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="#e8432e"/><circle cx="14" cy="9" r="3" fill="none" stroke="#7fb3d5" stroke-width="2"/><circle cx="24" cy="6" r="2.5" fill="none" stroke="#7fb3d5" stroke-width="2"/></svg>'],
+['fry','Cep','','<svg viewBox="0 0 40 40"><ellipse cx="17" cy="22" rx="15" ry="6" fill="#3b3b3b"/><rect x="30" y="18" width="10" height="4" rx="2" fill="#3b3b3b"/><path d="M10 36q2-6 0-8M17 37q2-7 0-9M24 36q2-6 0-8" stroke="#ff6a2b" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="17" cy="20" rx="8" ry="3" fill="#e3a84b"/></svg>'],
+['flip','Apgriez','','<svg viewBox="0 0 40 40"><rect x="6" y="20" width="16" height="12" rx="2" fill="#9aa6b2"/><path d="M20 26l16-16" stroke="#6b3a17" stroke-width="4" stroke-linecap="round"/><path d="M8 12q6-8 14-4" stroke="#e8432e" stroke-width="2.5" fill="none"/><path d="M22 8l-1 5-4-2z" fill="#e8432e"/></svg>']];
+const A=(k,v,t,ru)=>({k,v,t,ru}),X=(a,v,t,ru,o)=>Object.assign({a,v,t,ru},o||{});
+const R=[
+{n:'Pankūkas',ru:'',g:'gatavas',mass:'#f3dc9a',ing:[['olas',2,'2 olas',''],['piens',1,'1 paka piena',''],['milti',1,'1 paka miltu',''],['cukurs',1,'1 paka cukura',''],['sals',1,'1 paka sāls','']],
+ st:[A('olas','bowl','Ieliec bļodā olas.',''),A('piens','bowl','Ielej bļodā pienu.',''),A('milti','bowl','Ieber bļodā miltus.',''),A('cukurs','bowl','Ieber bļodā cukuru.',''),A('sals','bowl','Ieber bļodā sāli.',''),X('mix','bowl','Samaisi mīklu.','',{mass:1}),X('fry','pan','Cep pankūku pannā.','',{from:'bowl'}),X('flip','pan','Apgriez pankūku!','')]},
+{n:'Kāpostu zupa',ru:'',g:'gatava',ing:[['kaposts',1,'1 kāposts',''],['kartupeli',3,'3 kartupeļi',''],['burkans',1,'1 burkāns',''],['sipols',1,'1 sīpols',''],['sals',1,'1 paka sāls','']],
+ st:[A('kartupeli','pot','Ieliec katlā kartupeļus.',''),A('burkans','pot','Ieliec katlā burkānu.',''),A('sipols','pot','Ieliec katlā sīpolu.',''),A('kaposts','pot','Ieliec katlā kāpostu.',''),X('boil','pot','Vāri zupu.',''),A('sals','pot','Ieber katlā sāli.',''),X('mix','pot','Samaisi zupu.','')]},
+{n:'Svaigi salāti',ru:'',g:'gatavi',ing:[['tomats',2,'2 tomāti',''],['gurkis',1,'1 gurķis',''],['sipols',1,'1 sīpols',''],['sals',1,'1 paka sāls','']],
+ st:[A('tomats','bowl','Ieliec bļodā tomātus.',''),A('gurkis','bowl','Ieliec bļodā gurķi.',''),A('sipols','bowl','Ieliec bļodā sīpolu.',''),A('sals','bowl','Ieber bļodā sāli.',''),X('mix','bowl','Samaisi salātus.','')]},
+{n:'Vista ar rīsiem',ru:'',g:'gatava',ing:[['vista',1,'1 vista',''],['risi',1,'1 paka rīsu',''],['sals',1,'1 paka sāls','']],
+ st:[A('risi','pot','Ieber katlā rīsus.',''),X('boil','pot','Vāri rīsus.',''),A('vista','pan','Ieliec pannā vistu.',''),X('fry','pan','Cep vistu.',''),X('flip','pan','Apgriez vistu!',''),A('sals','pan','Ieber pannā sāli.','')]},
+{n:'Makaroni ar sieru',ru:'',g:'gatavi',ing:[['makaroni',1,'1 paka makaronu',''],['sviests',1,'1 paciņa sviesta',''],['siers',1,'1 gabals siera','']],
+ st:[A('makaroni','pot','Ieber katlā makaronus.',''),X('boil','pot','Vāri makaronus.',''),A('sviests','pot','Ieliec katlā sviestu.',''),A('siers','pot','Ieliec katlā sieru.',''),X('mix','pot','Samaisi makaronus.','')]},
+{n:'Augļu salāti',ru:'',g:'gatavi',ing:[['abols',1,'1 ābols',''],['banans',1,'1 banāns',''],['apelsins',1,'1 apelsīns',''],['bumbieris',1,'1 bumbieris',''],['vinogas',1,'1 ķekars vīnogu',''],['jogurts',1,'1 jogurts','']],
+ st:[A('abols','bowl','Ieliec bļodā ābolu.',''),A('banans','bowl','Ieliec bļodā banānu.',''),A('apelsins','bowl','Ieliec bļodā apelsīnu.',''),A('bumbieris','bowl','Ieliec bļodā bumbieri.',''),A('vinogas','bowl','Ieliec bļodā vīnogas.',''),A('jogurts','bowl','Ielej bļodā jogurtu.',''),X('mix','bowl','Samaisi salātus.','')]},
+{n:'Omlete',ru:'',g:'gatava',mass:'#f5d55a',ing:[['olas',3,'3 olas',''],['piens',1,'1 paka piena',''],['desa',1,'1 desa',''],['sals',1,'1 paka sāls','']],
+ st:[A('olas','bowl','Ieliec bļodā olas.',''),A('piens','bowl','Ielej bļodā pienu.',''),A('sals','bowl','Ieber bļodā sāli.',''),X('mix','bowl','Samaisi olas.','',{mass:1}),A('desa','pan','Ieliec pannā desu.',''),X('fry','pan','Cep omleti pannā.','',{from:'bowl'})]},
+{n:'Gaļa ar kartupeļiem',ru:'',g:'gatava',ing:[['gala',1,'1 gabals gaļas',''],['kartupeli',4,'4 kartupeļi',''],['sals',1,'1 paka sāls','']],
+ st:[A('kartupeli','pot','Ieliec katlā kartupeļus.',''),X('boil','pot','Vāri kartupeļus.',''),A('gala','pan','Ieliec pannā gaļu.',''),X('fry','pan','Cep gaļu.',''),X('flip','pan','Apgriez gaļu!',''),A('sals','pan','Ieber pannā sāli.','')]}
+];
+const PRICE={maize:1.20,piens:0.99,tomats:0.60,vista:3.90,abols:0.45,olas:0.25,jogurts:0.89,sviests:2.29,siers:2.49,kartupeli:0.20,kaposts:0.99,gurkis:0.79,burkans:0.15,sipols:0.15,pupinas:1.10,banans:0.25,apelsins:0.50,bumbieris:0.55,vinogas:2.49,milti:0.89,cukurs:1.19,sals:0.39,risi:1.49,makaroni:1.09,gala:4.50,desa:2.79,zivs:3.99};
+const $=id=>document.getElementById(id);
+const svg=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${D[k][2]}</svg>`;
+const insvg=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${IN[k]||D[k][2]}</svg>`;
+const hint=()=>document.body.classList.contains('hint');
+const eur=n=>n.toFixed(2);
+const HELLO=['Izlasi sarakstu un ievelc produktus grozā!',''];
+let S,lastRu='';
+const nv=()=>({items:[],mass:0,boil:0,fry:0,flip:0});
+const fresh=r=>({r,got:{},ph:'shop',si:0,mis:0,inc:[],used:[],ves:{bowl:nv(),pot:nv(),pan:nv()},ok:S?S.ok:[],cn:S?S.cn:0,paid:''});
+const say=(lv,ru)=>{if(ru!=null)lastRu=ru;$('msg').textContent=lv;$('msgRu').textContent=hint()?lastRu:''};
+const item=k=>`<button class="item" data-k="${k}" aria-label="${NAMES[k]}">${svg(k)}<span class="nm">${NAMES[k]}</span></button>`;
+const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const barcode=()=>{let s=S.cn*7919+13,x=0,h='';while(x<290){s=s*16807%2147483647;const w=1+s%4;h+=`<rect x="${x}" y="0" width="${w}" height="54" fill="#111"/>`;x+=w+1+(s>>3)%3}return `<svg class="bar" viewBox="0 0 290 54" preserveAspectRatio="none" aria-hidden="true">${h}</svg>`};
+function receipt(rc){
+  let tot=0;
+  const rows=rc.ing.map(([k,n])=>{const p=PRICE[k],s=p*n;tot+=s;return `<div class="row"><span class="nm2">${NAMES[k]}</span><span class="pr">${eur(s)}</span>${n>1?`<span class="q">${n} × ${eur(p)}</span>`:''}</div>`}).join('');
+  return `<div class="rcpt"><span class="cno">Čeks Nr. ${S.cn}</span><div class="shop">Veikals „Saulīte”</div><div class="addr">Rīga, Skolas iela 5<br>${S.paid}</div><hr>${rows}<hr><div class="tot"><span>KOPĀ</span><span>${eur(tot)} €</span></div><hr><div class="thx">Paldies! Gaidīsim atkal!</div>${barcode()}<div class="edge"></div></div>`;
+}
+function vesHtml(v,st,rc){
+  const inner=(st.mass?`<div class="mass" style="background:${rc.mass||'#f3dc9a'}"></div>`:'')+st.items.map(insvg).join('');
+  const cls=[v,st.boil?'boil':'',st.fry?'fry fried':'',st.flip?'flipped':''].join(' ');
+  return `<div class="ves ${cls}" data-drop="${v}"><div class="flame"><i></i><i></i><i></i></div><div class="liq"></div>${VES[v][2]}<div class="in">${inner}</div><div class="bub"><i></i><i></i><i></i><i></i></div><svg class="spoon" viewBox="0 0 16 90"><rect x="6" y="0" width="4" height="66" rx="2" fill="#a86d35"/><ellipse cx="8" cy="76" rx="7" ry="11" fill="#c98a4b"/></svg><div class="vn">${VES[v][0]}<span class="hr">${VES[v][1]}</span></div></div>`;
+}
+function render(){
+  const rc=R[S.r],shop=S.ph==='shop',paid=S.ph==='paid',home=S.ph==='cook'||S.ph==='done';
+  $('tabs').innerHTML=R.map((x,i)=>`<button class="tab${S.ok.includes(i)?' ok':''}" aria-pressed="${i===S.r}" data-i="${i}">${x.n}</button>`).join('');
+  $('dish').textContent=rc.n;$('dishRu').textContent=rc.ru;$('bTitle').textContent=rc.n;$('bRu').textContent=rc.ru;
+  $('note').hidden=!shop;$('book').hidden=!home;
+  if(!paid)$('rcpt').innerHTML='';
+  $('ing').innerHTML=rc.ing.map(([k,n,t,ru])=>{const g=S.got[k]||0;return `<li class="${g>=n?'full':''}"><span class="box">${g>=n?'✓':''}</span><span><span class="t">${t}</span> <span class="ru hr">— ${ru}</span></span><span class="c">${g}/${n}</span></li>`}).join('');
+  $('steps').innerHTML=rc.st.map((s,i)=>{const c=i<S.si?'full':i===S.si&&S.ph==='cook'?'now':'later';return `<li class="${c}"><span class="box">${i<S.si?'✓':''}</span><span><span class="t">${s.t}</span> <span class="ru hr">— ${s.ru}</span></span></li>`}).join('');
+  $('inc').innerHTML=shop||paid?S.inc.map(svg).join(''):'';
+  $('store').hidden=home;$('home').hidden=!home;$('done').hidden=S.ph!=='done';$('goHome').hidden=!paid;
+  $('cart').querySelector('.cs').style.display=home?'none':'';
+  if(home){
+    const left=rc.ing.map(x=>x[0]).filter(k=>!S.used.includes(k));
+    $('tbl').innerHTML=left.map(item).join('')||'<span class="empty">Plaukts ir tukšs.</span>';
+    const vs=new Set(rc.st.map(s=>s.v));
+    $('ctrL').innerHTML=vs.has('bowl')?vesHtml('bowl',S.ves.bowl,rc):'';
+    $('hob').innerHTML=['pot','pan'].filter(v=>vs.has(v)).map(v=>vesHtml(v,S.ves[v],rc)).join('')||'';
+    $('tools').innerHTML=TOOLS.map(([a,lv,ru,ic])=>`<button class="tool" data-a="${a}">${ic}<span>${lv}<span class="hr">${ru}</span></span></button>`).join('');
+  }
+  if(S.ph==='done'){
+    const st=S.mis===0?3:S.mis<=3?2:1;
+    $('stars').innerHTML='★'.repeat(st)+'<i>'+'★'.repeat(3-st)+'</i>';
+    $('doneT').textContent=rc.n+' ir '+rc.g+'! Labu apetīti!';
+    $('doneS').textContent=(S.mis===0?'Bez kļūdām! Lieliski!':'Kļūdas: '+S.mis+'. Labs darbs!')+' Iziešana no spēles: '+(S.exits||0)+'.';
+    $('next').textContent=S.ok.length===R.length?'Sākt no jauna':'Nākamā recepte';
+  }
+}
+$('store').innerHTML=DEP.map(d=>`<div class="dep ${d.c}" style="flex:${d.w} 1 ${Math.min(d.w,4)*92+20}px"><div class="sign">${d.n}<span class="hr">${d.ru}</span></div><div class="goods">${d.it.map(item).join('')}</div></div>`).join('');
+const shake=el=>{if(!el)return;el.classList.remove('no');void el.offsetWidth;el.classList.add('no')};
+const vesEl=v=>document.querySelector(`.ves[data-drop="${v}"]`);
+const anim=(v,c,ms)=>{const e=vesEl(v);if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),ms)};
+const wrong=(el,lv,ru)=>{S.mis++;shake(el);say(lv,ru)};
+const toTop=()=>window.scrollTo({top:0,behavior:'smooth'});
+function advance(lv,ru){
+  const rc=R[S.r];S.si++;
+  if(S.si>=rc.st.length){S.ph='done';if(!S.ok.includes(S.r))S.ok.push(S.r);render();say('Gatavs! Labu apetīti!','');toTop();return}
+  render();say(lv,ru);
+}
+function take(k,b){
+  if(S.ph!=='shop')return;
+  const rc=R[S.r],need=rc.ing.find(x=>x[0]===k),[lv,ru]=D[k];
+  if(!need)return wrong(b,'Nē! Sarakstā tā nav. Mēģini vēlreiz!','');
+  const g=S.got[k]||0;
+  if(g>=need[1])return wrong(b,'Pietiek! Vairāk nevajag.','');
+  S.got[k]=g+1;S.inc.push(k);
+  const c=$('cart');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
+  if(rc.ing.every(([kk,n])=>(S.got[kk]||0)>=n)){
+    S.ph='paid';S.cn++;S.paid=stamp();render();$('rcpt').innerHTML=receipt(rc);
+    say('Viss nopirkts! Paskaties čeku. Cik tas maksā?','');toTop();return
+  }
+  render();say('Labi!','');
+}
+function put(k,v,b){
+  if(S.ph!=='cook')return;
+  const s=R[S.r].st[S.si],[lv,ru]=D[k];
+  if(s.a)return wrong(b,'Tagad nevajag produktu. Izlasi recepti!','');
+  if(s.k!==k)return wrong(b,'Nē! Izlasi recepti vēlreiz.','');
+  if(v&&v!==s.v)return wrong(vesEl(v),'Nē, ne šeit! Izlasi recepti.','');
+  S.ves[s.v].items.push(k);S.used.push(k);advance('Pareizi!','');
+}
+function act(a,b){
+  if(S.ph!=='cook')return;
+  const s=R[S.r].st[S.si];
+  if(s.a!==a)return wrong(b,'Vēl ne! Izlasi recepti.','');
+  const V=S.ves[s.v];
+  if(a==='mix'){if(s.mass){V.mass=1;V.items=[]}advance('Pareizi! Tu samaisīji.','');anim(s.v,'stir',1500)}
+  if(a==='boil'){V.boil=1;advance('Ūdens vārās!','')}
+  if(a==='fry'){if(s.from){S.ves[s.from]=nv();V.mass=1}V.fry=1;advance('Ššš... cepas!','')}
+  if(a==='flip'){V.flip=1;advance('Op! Apgriezts!','');anim(s.v,'flip',900)}
+}
+let drag=null;
+const dropAt=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.closest('[data-drop]')};
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.item');if(!b||e.button>0||!(S.ph==='shop'||S.ph==='cook'))return;
+  e.preventDefault();drag={b,k:b.dataset.k,x0:e.clientX,y0:e.clientY,g:null,t:null};
+});
+document.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(!drag.g){
+    if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<8)return;
+    drag.g=document.createElement('div');drag.g.className='ghost';drag.g.innerHTML=svg(drag.k);document.body.appendChild(drag.g);drag.b.classList.add('lift');
+  }
+  e.preventDefault();
+  drag.g.style.transform=`translate(${e.clientX-42}px,${e.clientY-42}px)`;
+  const t=dropAt(e.clientX,e.clientY);
+  if(t!==drag.t){drag.t&&drag.t.classList.remove('over');t&&t.classList.add('over');drag.t=t}
+},{passive:false});
+const endDrag=(e,cancel)=>{
+  if(!drag)return;
+  const d=drag;drag=null;d.t&&d.t.classList.remove('over');d.b.classList.remove('lift');
+  if(cancel){d.g&&d.g.remove();return}
+  if(!d.g){S.ph==='shop'?take(d.k,d.b):put(d.k,null,d.b);return}
+  d.g.remove();
+  const t=dropAt(e.clientX,e.clientY),dv=t&&t.dataset.drop;
+  if(S.ph==='shop'){dv==='cart'?take(d.k,d.b):say('Ievelc produktu grozā!','');return}
+  if(dv&&dv!=='cart')put(d.k,dv,d.b);else say('Kur to likt? Izlasi recepti.','');
+};
+document.addEventListener('pointerup',e=>endDrag(e,false));
+document.addEventListener('pointercancel',e=>endDrag(e,true));
+document.addEventListener('click',e=>{const b=e.target.closest('.item');if(b&&e.detail===0)S.ph==='shop'?take(b.dataset.k,b):put(b.dataset.k,null,b)});
+$('tools').addEventListener('click',e=>{const b=e.target.closest('.tool');if(b)act(b.dataset.a,b)});
+$('goHome').addEventListener('click',()=>{S.ph='cook';render();say('Esi mājās! Lasi recepti grāmatā un gatavo.','');toTop()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;S=fresh(+b.dataset.i);render();say(...HELLO)});
+$('next').addEventListener('click',()=>{let n=R.findIndex((_,i)=>!S.ok.includes(i));if(n<0){S.ok=[];n=0}S=fresh(n);render();say(...HELLO);toTop()});
+let started=false,lastOut=0;
+const fs=()=>{const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;try{const r=f&&f.call(el);r&&r.catch&&r.catch(()=>{})}catch(_){}};
+const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const out=()=>{if(!started||S.ph==='done')return;const t=Date.now();if(t-lastOut>1500){S.exits=(S.exits||0)+1}lastOut=t;$('gT').textContent='Pauze';$('gP').textContent='Tu izgāji no spēles. Atgriezies un spēlē tālāk!';$('gB').textContent='Turpināt';$('gate').hidden=false};
+$('gB').addEventListener('click',()=>{fs();started=true;$('gate').hidden=true});
+document.addEventListener('fullscreenchange',()=>{if(!isFs())out()});
+document.addEventListener('webkitfullscreenchange',()=>{if(!isFs())out()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)out()});
+['contextmenu','copy','cut','selectstart','dragstart'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+const start=d=>{S=d&&d.r!=null&&d.ves&&R[d.r]?Object.assign({cn:0,paid:''},d):fresh(0);render();if(S.ph==='paid')$('rcpt').innerHTML=receipt(R[S.r]);say(...(S.ph==='shop'?HELLO:S.ph==='paid'?['Paskaties čeku!','']:['Lasi recepti un gatavo!','']))};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
