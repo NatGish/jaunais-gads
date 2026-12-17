@@ -8,21 +8,109 @@
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#f3f6fb;color:#1d2433;font:18px/1.4 "Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:40px 20px}
-h1{font-size:40px;margin:0 0 28px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;width:min(1100px,100%)}
-a{background:#fff;border:2px solid #d6deea;border-radius:20px;padding:22px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:transform .1s}
-a:hover{transform:translateY(-3px);border-color:#2f6fed}
-.i{font-size:46px}.t{font-size:22px;font-weight:800}.d{color:#5d6b82;font-size:16px}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#f3f6fb;color:#1d2433;font:17px/1.4 "Segoe UI",Arial,sans-serif}
+.kid{min-height:100vh;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#5d6b82;text-align:center;padding:20px}
+.wrap{max-width:1000px;margin:0 auto;padding:30px 20px 60px}
+h1{font-size:34px;margin:0 0 6px}
+.sub{color:#5d6b82;margin:0 0 24px}
+.card{background:#fff;border:2px solid #d6deea;border-radius:20px;padding:20px 22px;margin-bottom:18px}
+.card h2{margin:0;font-size:24px;display:flex;align-items:center;gap:10px}
+.card .d{color:#5d6b82;margin:4px 0 12px}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.opt label{display:flex;align-items:center;gap:6px;background:#f1f5fb;border:2px solid #d6deea;border-radius:10px;padding:6px 10px;cursor:pointer;font-size:16px}
+.opt label:has(input:checked){background:#e2ecff;border-color:#8fb0f2}
+.opt input{width:18px;height:18px;margin:0}
+.lbl{font-weight:700;font-size:15px;color:#5d6b82;margin-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input.link{flex:1;min-width:260px;padding:10px 12px;border:2px solid #d6deea;border-radius:10px;font:600 16px Consolas,monospace;background:#fafcff}
+.btn{background:#2f6fed;color:#fff;border:0;border-radius:10px;padding:10px 16px;font:700 16px "Segoe UI",Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.gr{background:#1f9d55}
+.btn.gh{background:#fff;color:#1d2433;border:2px solid #d6deea}
+.note{color:#1f9d55;font-weight:700;min-height:22px;font-size:15px}
+.tline{margin-top:12px;padding-top:12px;border-top:2px dashed #e3e9f2}
+#big{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:30px;z-index:9}
+#bigT{font-size:30px;font-weight:700;color:#5d6b82}
+#bigL{font:800 clamp(28px,5.2vw,80px) Consolas,monospace;text-align:center;word-break:break-all;color:#1d2433}
 </style>
 </head>
 <body>
-<h1>Spēles</h1>
-<div class="g">
-  <a href="skrejiens/"><span class="i">🎲</span><span class="t">Jaunā gada skrējiens</span><span class="d">Komandu spēle ar kauliņu un jautājumiem.</span></a>
-  <a href="virtuve/"><span class="i">🛒</span><span class="t">Virtuve</span><span class="d">Iepērcies veikalā un pagatavo ēdienu pēc receptes.</span></a>
-  <a href="algoritmi/"><span class="i">🤖</span><span class="t">Algoritmu robots</span><span class="d">Lasi blokshēmas un vadi robotu.</span></a>
-  <a href="egle/"><span class="i">🎄</span><span class="t">Ziemassvētku datorikas izaicinājums</span><span class="d">Atbildi uz jautājumiem un rotā eglīti vai datoru.</span></a>
+<div class="kid" id="kid" hidden>Atver saiti, ko tev iedeva skolotāja.</div>
+
+<div class="wrap" id="tch" hidden>
+  <h1>Spēles</h1>
+  <p class="sub">Skolotājas lapa. Saglabājiet to grāmatzīmēs. Izvēlieties iestatījumus un nokopējiet saiti skolēniem.</p>
+
+  <div class="card" data-g="skrejiens">
+    <h2>🎲 Jaunā gada skrējiens</h2>
+    <div class="d">Komandu spēle: lielais ekrāns klasei, skolēni atbild savos datoros.</div>
+    <div class="lbl">Saite skolēniem</div>
+    <div class="row"><input class="link" readonly><button class="btn cp">Kopēt</button><button class="btn gh bg">Rādīt lielu</button></div>
+    <div class="note"></div>
+    <div class="tline row"><a class="btn gr" href="skrejiens/#skolotaja" target="_blank">Lielais ekrāns, jautājumi un vārdi →</a></div>
+  </div>
+
+  <div class="card" data-g="algoritmi">
+    <h2>🤖 Algoritmu robots</h2>
+    <div class="d">Blokshēmu lasīšana. Skolēni redz tikai atzīmētos līmeņus.</div>
+    <div class="lbl">Līmeņi</div>
+    <div class="opt" data-p="l"></div>
+    <div class="lbl">Saite skolēniem</div>
+    <div class="row"><input class="link" readonly><button class="btn cp">Kopēt</button><button class="btn gh bg">Rādīt lielu</button><a class="btn gh op" target="_blank">Atvērt</a></div>
+    <div class="note"></div>
+  </div>
+
+  <div class="card" data-g="virtuve">
+    <h2>🛒 Virtuve</h2>
+    <div class="d">Veikals un virtuve. Skolēni redz tikai atzīmētās receptes.</div>
+    <div class="lbl">Receptes</div>
+    <div class="opt" data-p="r"></div>
+    <div class="lbl">Saite skolēniem</div>
+    <div class="row"><input class="link" readonly><button class="btn cp">Kopēt</button><button class="btn gh bg">Rādīt lielu</button><a class="btn gh op" target="_blank">Atvērt</a></div>
+    <div class="note"></div>
+  </div>
+
+  <div class="card" data-g="egle">
+    <h2>🎄 Ziemassvētku datorikas izaicinājums</h2>
+    <div class="d">Patstāvīgais darbs: jautājumi par datoriku, eglītes vai datora rotāšana.</div>
+    <div class="lbl">Saite skolēniem</div>
+    <div class="row"><input class="link" readonly><button class="btn cp">Kopēt</button><button class="btn gh bg">Rādīt lielu</button><a class="btn gh op" target="_blank">Atvērt</a></div>
+    <div class="note"></div>
+  </div>
 </div>
+
+<div id="big" hidden><div id="bigT">Atveriet šo saiti:</div><div id="bigL"></div><button class="btn gh" id="bigX" style="font-size:20px">Aizvērt</button></div>
+
+<script>
+const OPTS={
+  l:['Secība','Cikls ar skaitu','Cikls ar nosacījumu','Zarošanās','Mainīgie','Mainīgie un zarošanās','Mainīgie un cikli'],
+  r:['Pankūkas','Kāpostu zupa','Svaigi salāti','Vista ar rīsiem','Makaroni ar sieru','Augļu salāti','Omlete','Gaļa ar kartupeļiem']};
+const KEY='speles:skolotaja';
+let CFG={};try{CFG=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(CFG))}catch(e){}};
+const base=location.origin+location.pathname.replace(/index\.html$/,'');
+const teacher=/skolotaj/i.test(location.hash);
+document.getElementById(teacher?'tch':'kid').hidden=false;
+addEventListener('hashchange',()=>location.reload());
+document.querySelectorAll('.card').forEach(card=>{
+  const g=card.dataset.g,opt=card.querySelector('.opt'),inp=card.querySelector('.link'),note=card.querySelector('.note'),op=card.querySelector('.op');
+  if(opt){const p=opt.dataset.p,list=OPTS[p],sel=CFG[g]||list.map((_,i)=>i+1);
+    opt.innerHTML=list.map((n,i)=>`<label><input type="checkbox" value="${i+1}"${sel.includes(i+1)?' checked':''}>${i+1}. ${n}</label>`).join('');
+    opt.onchange=()=>{CFG[g]=[...opt.querySelectorAll('input:checked')].map(c=>+c.value);save();upd()}}
+  const upd=()=>{let u=base+g+'/';if(opt){const ch=[...opt.querySelectorAll('input:checked')].map(c=>c.value);
+      if(!ch.length){inp.value='';note.style.color='#cf3b3b';note.textContent='Atzīmējiet vismaz vienu.';if(op)op.removeAttribute('href');return}
+      if(ch.length<OPTS[opt.dataset.p].length)u+='?'+opt.dataset.p+'='+ch.join(',')}
+    inp.value=u;note.textContent='';if(op)op.href=u};
+  upd();
+  card.querySelector('.cp').onclick=async()=>{if(!inp.value)return;let ok=false;
+    try{await navigator.clipboard.writeText(inp.value);ok=true}catch(e){inp.select();try{ok=document.execCommand('copy')}catch(_){}}
+    note.style.color=ok?'#1f9d55':'#cf3b3b';note.textContent=ok?'Saite nokopēta!':'Neizdevās nokopēt — iezīmējiet saiti un nospiediet Ctrl+C.';
+    setTimeout(()=>{if(note.textContent==='Saite nokopēta!')note.textContent=''},2500)};
+  card.querySelector('.bg').onclick=()=>{if(!inp.value)return;document.getElementById('bigL').textContent=inp.value.replace(/^https?:\/\//,'');document.getElementById('big').hidden=false};
+  inp.onclick=()=>inp.select();
+});
+document.getElementById('bigX').onclick=()=>{document.getElementById('big').hidden=true};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('big').hidden=true});
+</script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Spēles
 
-Sākumlapa: https://natgish.github.io/speles/
+Skolotājas lapa: https://natgish.github.io/speles/#skolotaja (iestatījumi un saites skolēniem)
 
 | Spēle | Saite |
 |---|---|

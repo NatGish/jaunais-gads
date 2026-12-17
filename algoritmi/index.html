@@ -373,9 +373,10 @@ if(P&&P.name)$('nm').value=P.name;
 /* ================= Spēles gaita ================= */
 let CUR=null,A=null,NODE={};
 function nameLine(){return esc(P.name)+(P.exits?` · ⤫${P.exits}`:'')}
+const ALLOW=(()=>{const m=location.search.match(/[?&]l=([\d,]+)/);if(!m)return null;const a=m[1].split(',').map(n=>+n-1).filter(i=>i>=0&&i<LEVELS.length);return a.length?a:null})();
 function renderMap(){
   $('mName').innerHTML=nameLine();$('mPts').textContent='⭐ '+P.pts;
-  $('lv').innerHTML=LEVELS.map((l,i)=>{const b=P.best[i]||0;return `<button class="lc" data-l="${i}"><span class="ic">${l.ic}</span><span class="n">${i+1}. līmenis</span><span class="t">${l.t}</span><span class="d">${l.d}</span><span class="s">${'★'.repeat(b)}<i>${'★'.repeat(3-b)}</i></span></button>`}).join('');
+  $('lv').innerHTML=LEVELS.map((l,i)=>{if(ALLOW&&!ALLOW.includes(i))return '';const b=P.best[i]||0;return `<button class="lc" data-l="${i}"><span class="ic">${l.ic}</span><span class="n">${i+1}. līmenis</span><span class="t">${l.t}</span><span class="d">${l.d}</span><span class="s">${'★'.repeat(b)}<i>${'★'.repeat(3-b)}</i></span></button>`}).join('');
   show('map');
 }
 $('lv').onclick=e=>{const b=e.target.closest('.lc');if(b)startLevel(+b.dataset.l)};

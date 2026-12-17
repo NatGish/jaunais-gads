@@ -319,6 +319,7 @@ const R=[
 {n:'Gaļa ar kartupeļiem',ru:'',g:'gatava',ing:[['gala',1,'1 gabals gaļas',''],['kartupeli',4,'4 kartupeļi',''],['sals',1,'1 paka sāls','']],
  st:[A('kartupeli','pot','Ieliec katlā kartupeļus.',''),X('boil','pot','Vāri kartupeļus.',''),A('gala','pan','Ieliec pannā gaļu.',''),X('fry','pan','Cep gaļu.',''),X('flip','pan','Apgriez gaļu!',''),A('sals','pan','Ieber pannā sāli.','')]}
 ];
+(()=>{const m=location.search.match(/[?&]r=([\d,]+)/);if(!m)return;const a=m[1].split(',').map(n=>+n-1);const k=R.filter((_,i)=>a.includes(i));if(k.length){R.length=0;R.push(...k)}})();
 const PRICE={maize:1.20,piens:0.99,tomats:0.60,vista:3.90,abols:0.45,olas:0.25,jogurts:0.89,sviests:2.29,siers:2.49,kartupeli:0.20,kaposts:0.99,gurkis:0.79,burkans:0.15,sipols:0.15,pupinas:1.10,banans:0.25,apelsins:0.50,bumbieris:0.55,vinogas:2.49,milti:0.89,cukurs:1.19,sals:0.39,risi:1.49,makaroni:1.09,gala:4.50,desa:2.79,zivs:3.99};
 const $=id=>document.getElementById(id);
 const svg=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${D[k][2]}</svg>`;
