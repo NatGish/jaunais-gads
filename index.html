@@ -176,10 +176,10 @@ input[type=text]:focus{outline:none;border-color:var(--pine)}
 <!-- teacher: choose a screen -->
 <div id="role" class="center" hidden><div class="box">
   <h2 class="big">Jaunā gada skrējiens</h2>
-  <div class="mut">Страница учителя. Сохраните эту ссылку в закладки — дети открывают ссылку без «#skolotaja».</div>
-  <button class="btn gr" id="goHost">Большой экран — доска</button>
-  <button class="btn ghost" id="goEdit">Вопросы и слова</button>
-  <button class="btn ghost" id="goKid">Экран ученика (проверить)</button>
+  <div class="mut">Skolotājas lapa. Saglabājiet šo saiti grāmatzīmēs — bērni atver saiti bez «#skolotaja».</div>
+  <button class="btn gr" id="goHost">Lielais ekrāns — spēles laukums</button>
+  <button class="btn ghost" id="goEdit">Jautājumi un vārdi</button>
+  <button class="btn ghost" id="goKid">Skolēna ekrāns (pārbaudīt)</button>
 </div></div>
 
 <!-- big screen -->
@@ -209,31 +209,31 @@ input[type=text]:focus{outline:none;border-color:var(--pine)}
 
 <!-- teacher editor -->
 <div id="ed" class="ed" hidden>
-  <div class="ehead"><button class="link" id="edBack">← Назад</button><h2>Вопросы и слова</h2><span class="note" id="edSt"></span><span style="flex:1"></span><button class="btn sm ghost" id="exp">Сохранить в файл</button><label class="btn sm ghost" style="display:inline-flex;align-items:center">Загрузить из файла<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
-  <div class="note">Вопросы и слова хранятся в браузере этого компьютера. Чтобы перенести их на другой компьютер, сохраните в файл и загрузите там.</div>
+  <div class="ehead"><button class="link" id="edBack">← Atpakaļ</button><h2>Jautājumi un vārdi</h2><span class="note" id="edSt"></span><span style="flex:1"></span><button class="btn sm ghost" id="exp">Saglabāt failā</button><label class="btn sm ghost" style="display:inline-flex;align-items:center">Ielādēt no faila<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
+  <div class="note">Jautājumi un vārdi glabājas šī datora pārlūkā. Lai tos pārnestu uz citu datoru, saglabājiet tos failā un ielādējiet tur.</div>
   <div class="egrid">
     <div class="panel form" id="fQ">
-      <h3>Новый вопрос</h3>
-      <label>Вопрос (по-латышски)<input type="text" id="fq" maxlength="80" placeholder="Kā sauc Ziemassvētku vecīti?"></label>
-      <label>Правильный ответ<input type="text" id="fa" maxlength="40"></label>
-      <label>Неправильный ответ 1<input type="text" id="fb" maxlength="40"></label>
-      <label>Неправильный ответ 2<input type="text" id="fc" maxlength="40"></label>
-      <div class="note">Картинка (не обязательно):</div>
+      <h3>Jauns jautājums</h3>
+      <label>Jautājums<input type="text" id="fq" maxlength="80" placeholder="Kā sauc Ziemassvētku vecīti?"></label>
+      <label>Pareizā atbilde<input type="text" id="fa" maxlength="40"></label>
+      <label>Nepareizā atbilde 1<input type="text" id="fb" maxlength="40"></label>
+      <label>Nepareizā atbilde 2<input type="text" id="fc" maxlength="40"></label>
+      <div class="note">Attēls (nav obligāts):</div>
       <div class="picrow" data-pf="q"></div>
-      <div><button class="btn sm gr" id="addQ">Добавить вопрос</button> <span class="err" id="eQ"></span></div>
+      <div><button class="btn sm gr" id="addQ">Pievienot jautājumu</button> <span class="err" id="eQ"></span></div>
     </div>
     <div class="panel form" id="fW">
-      <h3>Новое слово с картинкой</h3>
-      <label>Слово (по-латышски)<input type="text" id="fw" maxlength="20" placeholder="kamanas"></label>
-      <div class="note">Картинка (обязательно): эмодзи, своя картинка или рисунок из игры.</div>
+      <h3>Jauns vārds ar attēlu</h3>
+      <label>Vārds<input type="text" id="fw" maxlength="20" placeholder="kamanas"></label>
+      <div class="note">Attēls (obligāts): emocijzīme, savs attēls vai zīmējums no spēles.</div>
       <div class="picrow" data-pf="w"></div>
-      <div class="note">Из слов игра сама делает вопросы: «Kas tas ir?», «Kur ir…?», собрать из букв, написать.</div>
-      <div><button class="btn sm gr" id="addW">Добавить слово</button> <span class="err" id="eW"></span></div>
+      <div class="note">No vārdiem spēle pati veido jautājumus: «Kas tas ir?», «Kur ir…?», salikt no burtiem, uzrakstīt.</div>
+      <div><button class="btn sm gr" id="addW">Pievienot vārdu</button> <span class="err" id="eW"></span></div>
     </div>
-    <div class="panel wide"><h3>Мои вопросы</h3><ul class="elist" id="lq"></ul></div>
-    <div class="panel wide"><h3>Мои слова</h3><ul class="elist" id="lw"></ul></div>
-    <div class="panel wide"><h3>Слова игры</h3><div class="note" style="margin-bottom:8px">Нажмите на слово, чтобы выключить его (например, если вы его ещё не проходили).</div><div class="chips" id="bw"></div></div>
-    <div class="panel wide"><h3>Виды вопросов</h3><div class="chips" id="cats"></div></div>
+    <div class="panel wide"><h3>Mani jautājumi</h3><ul class="elist" id="lq"></ul></div>
+    <div class="panel wide"><h3>Mani vārdi</h3><ul class="elist" id="lw"></ul></div>
+    <div class="panel wide"><h3>Spēles vārdi</h3><div class="note" style="margin-bottom:8px">Uzklikšķiniet uz vārda, lai to izslēgtu (piemēram, ja to vēl neesat mācījušies).</div><div class="chips" id="bw"></div></div>
+    <div class="panel wide"><h3>Jautājumu veidi</h3><div class="chips" id="cats"></div></div>
   </div>
 </div>
 
@@ -305,7 +305,7 @@ function picHTML(p){
 const okPic=p=>!!picHTML(p);
 
 /* ================= question bank ================= */
-const CATS=[['p2w','Картинка → выбрать слово'],['w2p','Слово → выбрать картинку'],['abc','Собрать слово из букв'],['write','Написать слово'],['count','Посчитать (Cik ir…?)'],['color','Цвета (Kāda ir…?)'],['phrase','Новогодние вопросы'],['mine','Мои вопросы']];
+const CATS=[['p2w','Attēls → izvēlies vārdu'],['w2p','Vārds → izvēlies attēlu'],['abc','Saliec vārdu no burtiem'],['write','Uzraksti vārdu'],['count','Saskaiti (Cik ir…?)'],['color','Krāsas (Kāda ir…?)'],['phrase','Jaungada jautājumi'],['mine','Mani jautājumi']];
 const PHRASES=[
   {tx:'Ko saka 31. decembrī?',a:'Laimīgu Jauno gadu!',b:'Labu apetīti!',c:'Labrīt!',pic:{d:'salūts'}},
   {tx:'Kad ir Jaunais gads?',a:'1. janvārī',b:'1. maijā',c:'1. septembrī',pic:{d:'pulkstenis'}},
@@ -416,17 +416,17 @@ db=(()=>{const P='jgskr:',subs=new Set();
   const snap=p=>{const v=get(P+p);return {id:p.split('/').pop(),exists:v!=null,data:()=>v==null?undefined:v,metadata:{fromCache:false}}};
   const note=()=>subs.forEach(f=>{try{f()}catch(e){console.error(e)}});
   addEventListener('storage',e=>{if(!e.key||e.key.startsWith(P))note()});
-  const put=(p,v)=>{try{localStorage.setItem(P+p,JSON.stringify(v))}catch(e){throw {message:'в браузере закончилось место'}}};
-  const doc=p=>({id:p.split('/').pop(),get:async()=>snap(p),set:async d=>{put(p,d);note()},update:async d=>{const v=get(P+p);if(v==null)throw {message:'нет записи'};put(p,{...v,...d});note()},delete:async()=>{localStorage.removeItem(P+p);note()},onSnapshot:f=>{const s=()=>f(snap(p));subs.add(s);setTimeout(s,0);return()=>subs.delete(s)}});
+  const put=(p,v)=>{try{localStorage.setItem(P+p,JSON.stringify(v))}catch(e){throw {message:'pārlūkā beigusies vieta'}}};
+  const doc=p=>({id:p.split('/').pop(),get:async()=>snap(p),set:async d=>{put(p,d);note()},update:async d=>{const v=get(P+p);if(v==null)throw {message:'ieraksts nav atrasts'};put(p,{...v,...d});note()},delete:async()=>{localStorage.removeItem(P+p);note()},onSnapshot:f=>{const s=()=>f(snap(p));subs.add(s);setTimeout(s,0);return()=>subs.delete(s)}});
   const collection=c=>({doc:id=>doc(c+'/'+id),add:async d=>{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);await doc(c+'/'+id).set(d);return doc(c+'/'+id)},onSnapshot:f=>{const s=()=>{const docs=keys().map(k=>k.slice(P.length)).filter(k=>k.startsWith(c+'/')&&k.split('/').length===2).map(snap);f({docs,size:docs.length,metadata:{fromCache:false}})};subs.add(s);setTimeout(s,0);return()=>subs.delete(s)}});
   try{localStorage.setItem(P+'t','1');localStorage.removeItem(P+'t')}catch(_){return null}
   return {doc,collection};
 })();
 /* pictures are shrunk and kept inside the saved questions */
 assets={upload:f=>new Promise((res,rej)=>{
-  if(!/^image\//.test(f.type))return rej({message:'это не картинка'});
-  const r=new FileReader();r.onerror=()=>rej({message:'не читается'});
-  r.onload=()=>{const im=new Image();im.onerror=()=>rej({message:'не открывается'});im.onload=()=>{
+  if(!/^image\//.test(f.type))return rej({message:'tas nav attēls'});
+  const r=new FileReader();r.onerror=()=>rej({message:'neizdodas nolasīt'});
+  r.onload=()=>{const im=new Image();im.onerror=()=>rej({message:'neizdodas atvērt'});im.onload=()=>{
     const s=Math.min(1,320/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));
     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res({url:c.toDataURL('image/jpeg',.82)})};im.src=r.result};
   r.readAsDataURL(f)})};
@@ -631,7 +631,7 @@ function hostGate(saved){
   const ks=kids();
   const list=ks.map((k,i)=>`<li class="${i>=8?'extra':''}"><span class="dot" style="background:${i<8?col(i):'#c9d3de'}"></span>${esc(clean(k.presence.nm))}</li>`).join('');
   const url=location.origin+location.pathname;
-  const conn=NET.st==='ok'?`<div class="code">Kods: <b>${CODE}</b></div><div style="font-size:19px">Atveriet <b>${esc(url.replace(/^https?:\/\//,''))}</b> un ierakstiet kodu un savu vārdu.</div>`:NET.st==='err'?`<div class="err">Нет связи с сервером (${esc(NET.msg)}). Проверьте интернет и обновите страницу.</div>`:'<div class="mut">Savienojas…</div>';
+  const conn=NET.st==='ok'?`<div class="code">Kods: <b>${CODE}</b></div><div style="font-size:19px">Atveriet <b>${esc(url.replace(/^https?:\/\//,''))}</b> un ierakstiet kodu un savu vārdu.</div>`:NET.st==='err'?`<div class="err">Nav savienojuma ar serveri (${esc(NET.msg)}). Pārbaudiet internetu un pārlādējiet lapu.</div>`:'<div class="mut">Savienojas…</div>';
   if(saved)hostGate.saved=saved;
   $('hgbox').innerHTML=`<h2 class="big">Jaunā gada skrējiens</h2>${conn}<ul class="lobl">${list||'<li class="mut" style="background:none">Gaidām skolēnus…</li>'}</ul>${ks.length>8?`<div class="mut">Spēlē 8 pirmie. Pārējie gaida nākamo spēli.</div>`:''}<button class="btn" id="startG"${ks.length?'':' disabled'}>Sākt spēli</button>${H.resume&&hostGate.saved?'<button class="btn ghost sm" id="resume">Turpināt iepriekšējo spēli</button>':''}`;
   $('hgate').hidden=false;
@@ -765,69 +765,69 @@ let bankSub=false,bankReady=false;
 function vPic(p){if(!p||typeof p!=='object')return null;if(typeof p.u==='string'&&BLOB.test(p.u))return {u:p.u};if(typeof p.e==='string'&&p.e.trim())return {e:[...p.e.trim()].slice(0,6).join('')};if(typeof p.d==='string'&&P[p.d])return {d:p.d};return null}
 function subBank(){
   if(bankSub||!db)return;bankSub=true;
-  const err=()=>{$('edSt').textContent='Не удалось загрузить сохранённое.'};
+  const err=()=>{$('edSt').textContent='Neizdevās ielādēt saglabāto.'};
   db.collection('qs').onSnapshot(s=>{MYQ=s.docs.map(d=>{const x=d.data()||{};return {id:d.id,tx:clean(x.tx,80),a:clean(x.a,40),b:clean(x.b,40),c:clean(x.c,40),pic:vPic(x.pic),on:x.on!==false,t:+x.t||0}}).filter(x=>x.tx&&x.a&&x.b&&x.c).sort((a,b)=>a.t-b.t);bankReady=true;edRender()},err);
   db.collection('words').onSnapshot(s=>{MYW=s.docs.map(d=>{const x=d.data()||{};return {id:d.id,w:clean(x.w,20),pic:vPic(x.pic),on:x.on!==false,t:+x.t||0}}).filter(x=>x.w&&x.pic).sort((a,b)=>a.t-b.t);edRender()},err);
   db.doc('cfg/main').onSnapshot(s=>{const x=s.exists?s.data():{};CFG={offW:Array.isArray(x.offW)?x.offW.filter(w=>typeof w==='string'):[],offC:Array.isArray(x.offC)?x.offC.filter(w=>typeof w==='string'):[],ready:!s.metadata.fromCache};edRender()},err);
 }
 function picForm(k){
   const el=document.querySelector(`[data-pf="${k}"]`);
-  el.innerHTML=`<div class="pic" id="pv${k}">${picHTML(pf[k])||'<span class="mut" style="font-size:13px">нет</span>'}</div>
-  <label class="note">Эмодзи<input type="text" id="pe${k}" maxlength="8" value="${esc(pf[k]&&pf[k].e||'')}"></label>
-  <select id="pd${k}" aria-label="Рисунок из игры"><option value="">Рисунок из игры…</option>${WORDS.map(w=>`<option${pf[k]&&pf[k].d===w?' selected':''}>${w}</option>`).join('')}</select>
-  ${assets?`<label class="btn sm ghost" style="display:inline-flex;align-items:center">Загрузить картинку<input type="file" id="pu${k}" accept="image/*" hidden></label>`:''}
-  ${pf[k]?`<button class="link" data-clr="${k}">убрать</button>`:''}<span class="note" id="ps${k}"></span>`;
-  $('pe'+k).addEventListener('input',e=>{const v=e.target.value.trim();pf[k]=v?{e:v}:null;$('pv'+k).innerHTML=picHTML(pf[k])||'<span class="mut" style="font-size:13px">нет</span>'});
+  el.innerHTML=`<div class="pic" id="pv${k}">${picHTML(pf[k])||'<span class="mut" style="font-size:13px">nav</span>'}</div>
+  <label class="note">Emocijzīme<input type="text" id="pe${k}" maxlength="8" value="${esc(pf[k]&&pf[k].e||'')}"></label>
+  <select id="pd${k}" aria-label="Zīmējums no spēles"><option value="">Zīmējums no spēles…</option>${WORDS.map(w=>`<option${pf[k]&&pf[k].d===w?' selected':''}>${w}</option>`).join('')}</select>
+  ${assets?`<label class="btn sm ghost" style="display:inline-flex;align-items:center">Augšupielādēt attēlu<input type="file" id="pu${k}" accept="image/*" hidden></label>`:''}
+  ${pf[k]?`<button class="link" data-clr="${k}">noņemt</button>`:''}<span class="note" id="ps${k}"></span>`;
+  $('pe'+k).addEventListener('input',e=>{const v=e.target.value.trim();pf[k]=v?{e:v}:null;$('pv'+k).innerHTML=picHTML(pf[k])||'<span class="mut" style="font-size:13px">nav</span>'});
   $('pd'+k).addEventListener('change',e=>{pf[k]=e.target.value?{d:e.target.value}:null;picForm(k)});
   if($('pu'+k))$('pu'+k).addEventListener('change',async e=>{
     const f=e.target.files&&e.target.files[0];if(!f)return;
-    $('ps'+k).textContent='Загружаю…';
-    try{const r=await assets.upload(f);pf[k]={u:r.url};picForm(k)}catch(err){$('ps'+k).textContent='Не получилось: '+(err&&err.message||'ошибка')}
+    $('ps'+k).textContent='Ielādē…';
+    try{const r=await assets.upload(f);pf[k]={u:r.url};picForm(k)}catch(err){$('ps'+k).textContent='Neizdevās: '+(err&&err.message||'kļūda')}
   });
 }
 document.addEventListener('click',e=>{const c=e.target.closest('[data-clr]');if(c){pf[c.dataset.clr]=null;picForm(c.dataset.clr)}});
 function edStart(){
   show('ed');
-  if(!db){$('edSt').innerHTML='<span class="err">Хранилище недоступно — изменения не сохранятся.</span>'}
+  if(!db){$('edSt').innerHTML='<span class="err">Krātuve nav pieejama — izmaiņas netiks saglabātas.</span>'}
   subBank();picForm('q');picForm('w');edRender();
 }
 function edRender(){
   if($('ed').hidden)return;
-  $('lq').innerHTML=MYQ.length?MYQ.map(q=>`<li class="${q.on?'':'offl'}"><div class="pic">${picHTML(q.pic)}</div><div class="t">${esc(q.tx)}<small>✓ ${esc(q.a)} · ✗ ${esc(q.b)} · ✗ ${esc(q.c)}</small></div><button class="btn sm ghost" data-tq="${esc(q.id)}">${q.on?'Выключить':'Включить'}</button><button class="link" data-dq="${esc(q.id)}">Удалить</button></li>`).join(''):'<li class="mut">Пока нет своих вопросов.</li>';
-  $('lw').innerHTML=MYW.length?MYW.map(w=>`<li class="${w.on?'':'offl'}"><div class="pic">${picHTML(w.pic)}</div><div class="t">${esc(w.w)}</div><button class="btn sm ghost" data-tw="${esc(w.id)}">${w.on?'Выключить':'Включить'}</button><button class="link" data-dw="${esc(w.id)}">Удалить</button></li>`).join(''):'<li class="mut">Пока нет своих слов.</li>';
+  $('lq').innerHTML=MYQ.length?MYQ.map(q=>`<li class="${q.on?'':'offl'}"><div class="pic">${picHTML(q.pic)}</div><div class="t">${esc(q.tx)}<small>✓ ${esc(q.a)} · ✗ ${esc(q.b)} · ✗ ${esc(q.c)}</small></div><button class="btn sm ghost" data-tq="${esc(q.id)}">${q.on?'Izslēgt':'Ieslēgt'}</button><button class="link" data-dq="${esc(q.id)}">Dzēst</button></li>`).join(''):'<li class="mut">Savu jautājumu vēl nav.</li>';
+  $('lw').innerHTML=MYW.length?MYW.map(w=>`<li class="${w.on?'':'offl'}"><div class="pic">${picHTML(w.pic)}</div><div class="t">${esc(w.w)}</div><button class="btn sm ghost" data-tw="${esc(w.id)}">${w.on?'Izslēgt':'Ieslēgt'}</button><button class="link" data-dw="${esc(w.id)}">Dzēst</button></li>`).join(''):'<li class="mut">Savu vārdu vēl nav.</li>';
   const offW=new Set(CFG.offW),offC=new Set(CFG.offC);
   $('bw').innerHTML=WORDS.map(w=>`<button class="chip" data-bw="${w}" aria-pressed="${!offW.has(w)}">${pic(w)}${w}</button>`).join('');
   $('cats').innerHTML=CATS.map(([k,t])=>`<button class="chip" data-cat="${k}" aria-pressed="${!offC.has(k)}">${t}</button>`).join('');
   const n=wordPool().length;
-  $('edSt').innerHTML=db?(n<3?'<span class="err">Включите хотя бы 3 слова.</span>':`Слов в игре: ${n} · своих вопросов: ${MYQ.filter(q=>q.on).length}`):'<span class="err">Хранилище недоступно — изменения не сохранятся.</span>';
+  $('edSt').innerHTML=db?(n<3?'<span class="err">Ieslēdziet vismaz 3 vārdus.</span>':`Vārdi spēlē: ${n} · savi jautājumi: ${MYQ.filter(q=>q.on).length}`):'<span class="err">Krātuve nav pieejama — izmaiņas netiks saglabātas.</span>';
 }
 let cfgBusy=false;
-async function saveCfg(){if(!db||cfgBusy)return;cfgBusy=true;try{await db.doc('cfg/main').set({offW:CFG.offW,offC:CFG.offC})}catch(e){$('edSt').innerHTML='<span class="err">Не сохранилось.</span>'}cfgBusy=false}
+async function saveCfg(){if(!db||cfgBusy)return;cfgBusy=true;try{await db.doc('cfg/main').set({offW:CFG.offW,offC:CFG.offC})}catch(e){$('edSt').innerHTML='<span class="err">Netika saglabāts.</span>'}cfgBusy=false}
 $('ed').addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.id==='edBack'){show('role');return}
   if(!db)return;
   if(t.id==='addQ'){
     const tx=clean($('fq').value,80),a=clean($('fa').value,40),b=clean($('fb').value,40),c=clean($('fc').value,40);
-    if(!tx||!a||!b||!c){$('eQ').textContent='Заполните вопрос и все 3 ответа.';return}
-    if(new Set([norm(a),norm(b),norm(c)]).size<3){$('eQ').textContent='Ответы должны быть разными.';return}
+    if(!tx||!a||!b||!c){$('eQ').textContent='Aizpildiet jautājumu un visas 3 atbildes.';return}
+    if(new Set([norm(a),norm(b),norm(c)]).size<3){$('eQ').textContent='Atbildēm jābūt atšķirīgām.';return}
     $('eQ').textContent='';t.disabled=true;
-    try{await db.collection('qs').add({tx,a,b,c,pic:pf.q?vPic(pf.q):null,on:true,t:Date.now()});['fq','fa','fb','fc'].forEach(i=>$(i).value='');pf.q=null;picForm('q')}catch(err){$('eQ').textContent='Не сохранилось: '+(err&&err.message||'')}
+    try{await db.collection('qs').add({tx,a,b,c,pic:pf.q?vPic(pf.q):null,on:true,t:Date.now()});['fq','fa','fb','fc'].forEach(i=>$(i).value='');pf.q=null;picForm('q')}catch(err){$('eQ').textContent='Netika saglabāts: '+(err&&err.message||'')}
     t.disabled=false;return;
   }
   if(t.id==='addW'){
     const w=clean($('fw').value,20);
-    if(!w){$('eW').textContent='Напишите слово.';return}
-    if(!pf.w||!vPic(pf.w)){$('eW').textContent='Добавьте картинку.';return}
-    if(wordPool().some(x=>norm(x.w)===norm(w))){$('eW').textContent='Такое слово уже есть.';return}
+    if(!w){$('eW').textContent='Uzrakstiet vārdu.';return}
+    if(!pf.w||!vPic(pf.w)){$('eW').textContent='Pievienojiet attēlu.';return}
+    if(wordPool().some(x=>norm(x.w)===norm(w))){$('eW').textContent='Tāds vārds jau ir.';return}
     $('eW').textContent='';t.disabled=true;
-    try{await db.collection('words').add({w,pic:vPic(pf.w),on:true,t:Date.now()});$('fw').value='';pf.w=null;picForm('w')}catch(err){$('eW').textContent='Не сохранилось: '+(err&&err.message||'')}
+    try{await db.collection('words').add({w,pic:vPic(pf.w),on:true,t:Date.now()});$('fw').value='';pf.w=null;picForm('w')}catch(err){$('eW').textContent='Netika saglabāts: '+(err&&err.message||'')}
     t.disabled=false;return;
   }
   if(t.dataset.tq){const q=MYQ.find(x=>x.id===t.dataset.tq);if(q)db.doc('qs/'+q.id).update({on:!q.on}).catch(()=>{});return}
-  if(t.dataset.dq){if(t.textContent!=='Точно?'){t.textContent='Точно?';setTimeout(()=>{t.textContent='Удалить'},3000);return}db.doc('qs/'+t.dataset.dq).delete().catch(()=>{});return}
+  if(t.dataset.dq){if(t.textContent!=='Tiešām?'){t.textContent='Tiešām?';setTimeout(()=>{t.textContent='Dzēst'},3000);return}db.doc('qs/'+t.dataset.dq).delete().catch(()=>{});return}
   if(t.dataset.tw){const w=MYW.find(x=>x.id===t.dataset.tw);if(w)db.doc('words/'+w.id).update({on:!w.on}).catch(()=>{});return}
-  if(t.dataset.dw){if(t.textContent!=='Точно?'){t.textContent='Точно?';setTimeout(()=>{t.textContent='Удалить'},3000);return}db.doc('words/'+t.dataset.dw).delete().catch(()=>{});return}
+  if(t.dataset.dw){if(t.textContent!=='Tiešām?'){t.textContent='Tiešām?';setTimeout(()=>{t.textContent='Dzēst'},3000);return}db.doc('words/'+t.dataset.dw).delete().catch(()=>{});return}
   if(t.dataset.bw){const w=t.dataset.bw,s=new Set(CFG.offW);s.has(w)?s.delete(w):s.add(w);CFG.offW=[...s];edRender();saveCfg();return}
   if(t.dataset.cat){const k=t.dataset.cat,s=new Set(CFG.offC);s.has(k)?s.delete(k):s.add(k);CFG.offC=[...s];edRender();saveCfg();return}
 });
@@ -843,8 +843,8 @@ $('imp').addEventListener('change',e=>{
     for(const q of Array.isArray(d.qs)?d.qs:[]){const tx=clean(q.tx,80),a=clean(q.a,40),b=clean(q.b,40),c=clean(q.c,40);if(!tx||!a||!b||!c||MYQ.some(x=>norm(x.tx)===norm(tx)))continue;await db.collection('qs').add({tx,a,b,c,pic:vPic(q.pic),on:q.on!==false,t:Date.now()+nq});nq++}
     for(const w of Array.isArray(d.words)?d.words:[]){const x=clean(w.w,20),p=vPic(w.pic);if(!x||!p||wordPool().some(y=>norm(y.w)===norm(x)))continue;await db.collection('words').add({w:x,pic:p,on:w.on!==false,t:Date.now()+nw});nw++}
     if(d.cfg&&typeof d.cfg==='object'){CFG.offW=Array.isArray(d.cfg.offW)?d.cfg.offW.filter(x=>typeof x==='string'):CFG.offW;CFG.offC=Array.isArray(d.cfg.offC)?d.cfg.offC.filter(x=>typeof x==='string'):CFG.offC;await saveCfg()}
-    $('edSt').textContent=`Загружено: вопросов ${nq}, слов ${nw}.`;
-  }catch(err){$('edSt').innerHTML='<span class="err">Это не файл с вопросами.</span>'}e.target.value=''};
+    $('edSt').textContent=`Ielādēts: jautājumi ${nq}, vārdi ${nw}.`;
+  }catch(err){$('edSt').innerHTML='<span class="err">Tas nav jautājumu fails.</span>'}e.target.value=''};
   r.readAsText(f);
 });
 
